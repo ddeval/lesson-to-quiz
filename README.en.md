@@ -51,3 +51,9 @@ For the curious, `n8n/code-node-quiz.js` is the code of an n8n "Code" node: a ph
 - Mostly tested with Gemini: other AIs may format their reply differently (the page cleans Markdown and fake emojis, but the reply must contain the requested JSON).
 - The tips suggested by the AI are sometimes weak or wrong: read them.
 - Accessibility (screen readers, custom contrast) has not been tested.
+
+## Licence
+
+- **Code** (`index.html`, `n8n/`): MIT licence, see [LICENSE](LICENSE).
+- **Contents** (READMEs, `prompts/`, `examples/`, `lessons/`): CC BY 4.0, see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- **The Shana mascot image is not covered** by these licences (all rights reserved).

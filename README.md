@@ -51,3 +51,9 @@ Pour les curieux, `n8n/code-node-quiz.js` est le code d'un nœud « Code » n8n 
 - Surtout testé avec Gemini : d'autres IA peuvent formater leur réponse différemment (la page nettoie le Markdown et les faux emojis, mais la réponse doit contenir le JSON demandé).
 - Les astuces proposées par l'IA sont parfois faibles ou fausses : relisez-les.
 - L'accessibilité (lecteurs d'écran, contrastes personnalisés) n'a pas été testée.
+
+## Licence
+
+- **Code** (`index.html`, `n8n/`) : licence MIT, voir [LICENSE](LICENSE).
+- **Contenus** (README, `prompts/`, `examples/`, `lessons/`) : CC BY 4.0, voir [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- **L'image de la mascotte Shana n'est pas couverte** par ces licences (tous droits réservés).
