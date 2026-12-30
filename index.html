@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="fr" id="root"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kawaii quiz maker</title>
+<style>
+:root{--card:#FFF7FB;--line:#FFC9DC;--ink:#5A3B5C;--title:#B04A78}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#FFF0F6,#EAF2FF 60%,#E9E4FF);background-attachment:fixed;font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:22px 14px 50px}
+.card{background:#fff;border:3px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(176,74,120,.10)}
+.hero{display:flex;gap:16px;align-items:center;background:var(--card)}
+.mascot{flex:0 0 auto;width:96px;height:96px;border-radius:50%;overflow:hidden;border:4px solid var(--line);background:#FFF0F6}
+.mascot img{width:100%;height:100%;object-fit:cover;display:block}
+h1{margin:0 0 4px;color:var(--title);font-size:26px;line-height:1.2}
+h2{margin:0 0 8px;color:var(--title);font-size:20px}
+p{margin:6px 0}
+.small{font-size:14px;color:#8a6a8c}
+.step{display:inline-block;background:#FFD9E8;color:var(--title);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:6px}
+textarea,input[type=text],select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 10px}
+textarea{resize:vertical}
+#prompt{background:var(--card);font-family:Consolas,monospace;font-size:13px;min-height:200px}
+#reponse{min-height:150px;font-family:Consolas,monospace;font-size:13px}
+button,.btn{font:inherit;font-weight:700;font-size:17px;color:#fff;background:#E0719F;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;box-shadow:0 4px 0 #B04A78;margin:8px 8px 0 0;display:inline-block;text-decoration:none}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #B04A78}
+button.sec{background:#fff;color:var(--title);border:3px solid var(--line);box-shadow:none}
+details summary{cursor:pointer;font-weight:700;color:var(--title);font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:10px}
+.grid label{font-size:14px;font-weight:700;display:block}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.colors{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.colors label{font-size:14px;font-weight:700}
+.colors input{width:56px;height:36px;border:3px solid var(--line);border-radius:10px;padding:0;background:#fff;display:block}
+.err{background:#FFD0E0;border:3px solid #D0457A;color:#8E2A55;border-radius:14px;padding:10px 14px;margin-top:10px;white-space:pre-wrap}
+.ok{background:#D8F3E6;border:3px solid #1A7A52;color:#1A5A3E;border-radius:14px;padding:10px 14px;margin-top:10px}
+iframe{width:100%;height:720px;border:3px solid var(--line);border-radius:18px;background:#fff;margin-top:10px}
+.avert{background:#fff;color:#000;border:4px solid #000;border-radius:14px;padding:12px 16px;font-weight:700;font-size:19px;line-height:1.35;margin:8px 0}
+.avert small{display:block;font-weight:400;font-size:15px;margin-top:4px}
+.langs{float:right;margin-left:8px}
+.lg{font-size:14px;padding:4px 12px;margin:0 0 0 4px;background:#fff;color:var(--title);border:3px solid var(--line);box-shadow:none}
+.lg.on{background:#E0719F;color:#fff;border-color:#E0719F}
+.mini{width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid var(--line);display:inline-block;vertical-align:middle;margin-right:8px}
+.mini img{width:100%;height:100%;object-fit:cover}
+</style></head>
+<body>
+<div class="wrap">
+
+<header class="card hero">
+  <div class="mascot"><img id="heroimg" alt=""></div>
+  <div style="flex:1">
+    <div class="langs" role="group" aria-label="Language"><button type="button" class="lg" data-lang="fr">FR</button><button type="button" class="lg" data-lang="en">EN</button><button type="button" class="lg" data-lang="es">ES</button></div>
+    <h1 data-i="title"></h1>
+    <p data-i="subtitle"></p>
+    <p class="small" data-i="privacy"></p>
+  </div>
+</header>
+
+<div class="card">
+  <details id="reglages">
+    <summary data-i="sumSettings"></summary>
+    <div class="grid">
+      <div><label for="prenom" data-i="lName"></label><input type="text" id="prenom" data-ip="phName"></div>
+      <div><label for="niveau" data-i="lLevel"></label><input type="text" id="niveau" data-ip="phLevel"></div>
+      <div><label for="nbq" data-i="lNbq"></label>
+        <select id="nbq"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <div><label for="mnom" data-i="lMnom"></label><input type="text" id="mnom" placeholder="Shana"></div>
+      <div><label for="qlang" data-i="lQlang"></label>
+        <select id="qlang"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></div>
+    </div>
+    <p style="margin-top:12px"><label><input type="checkbox" id="lecture" checked> <span data-i="lLecture"></span></label></p>
+    <p><label for="perso" class="small" data-ih="lPerso"></label>
+    <textarea id="perso" rows="2"></textarea></p>
+    <p><b data-i="lMascot"></b> : <span class="mini"><img id="mprev" alt=""></span>
+      <input type="file" id="mfile" accept="image/*" style="display:inline-block;width:auto;border:0;padding:0">
+      <button type="button" class="sec" id="mreset" data-i="bMreset"></button></p>
+    <p class="small" data-i="mNote"></p>
+    <div class="colors">
+      <label><span data-i="cCard"></span><input type="color" id="c1" value="#FFF7FB"></label>
+      <label><span data-i="cLine"></span><input type="color" id="c2" value="#FFC9DC"></label>
+      <label><span data-i="cInk"></span><input type="color" id="c3" value="#5A3B5C"></label>
+      <label><span data-i="cTitle"></span><input type="color" id="c4" value="#B04A78"></label>
+    </div>
+    <div class="grid">
+      <div><label for="vit"><span data-i="lVit"></span> : <span id="vitv"></span></label><input type="range" id="vit" min="0.6" max="1.4" step="0.05" value="1.05"></div>
+      <div><label for="hau"><span data-i="lHau"></span> : <span id="hauv"></span></label><input type="range" id="hau" min="0.5" max="2" step="0.05" value="1.05"></div>
+    </div>
+    <p class="small" data-i="vNote"></p>
+  </details>
+</div>
+
+<div class="card">
+  <details id="studio">
+    <summary data-i="sumStudio"></summary>
+    <div class="avert"><span data-i="avert"></span>
+      <small data-i="avertSmall"></small></div>
+    <div class="grid">
+      <div><label for="sujet" data-i="lSujet"></label><input type="text" id="sujet" data-ip="phSujet"></div>
+      <div><label for="sstyle" data-i="lStyle"></label>
+        <select id="sstyle">
+          <option value="kawaii"></option>
+          <option value="crayon"></option>
+          <option value="aquarelle"></option>
+          <option value="pixel"></option>
+          <option value="album"></option>
+          <option value="chibi"></option>
+          <option value="flat"></option>
+          <option value="clay"></option>
+        </select></div>
+      <div><label for="scoul" data-i="lScoul"></label><input type="text" id="scoul" data-ip="phScoul"></div>
+      <div><label for="sfond" data-i="lSfond"></label>
+        <select id="sfond"><option value="rose"></option><option value="blanc"></option><option value="bleu"></option><option value="menthe"></option></select></div>
+    </div>
+    <p><label for="sdet" class="small" data-ih="lSdet"></label><input type="text" id="sdet"></p>
+    <p><label><input type="checkbox" id="sface" checked> <span data-i="lSface"></span></label><br>
+       <label><input type="checkbox" id="sphoto"> <span data-ih="lSphoto"></span></label></p>
+    <div class="err" id="swarn" style="display:none"></div>
+    <p data-ih="sStep1"></p>
+    <textarea id="sprompt" readonly rows="6"></textarea>
+    <button type="button" id="scopier" data-i="bScopier"></button><span id="scopie" class="small"></span>
+    <p style="margin-top:14px"><span data-ih="sStep2"></span>
+      <input type="file" id="mfile2" accept="image/*" style="display:inline-block;width:auto;border:0;padding:0"></p>
+    <p><span class="mini"><img id="mprev2" alt=""></span>
+      <button type="button" class="sec" id="spal" data-i="bSpal"></button>
+      <button type="button" class="sec" id="spalreset" data-i="bSpalreset"></button></p>
+    <div id="spalmsg" class="small"></div>
+  </details>
+</div>
+
+<div class="card">
+  <span class="step" data-i="step1"></span>
+  <h2 data-i="h1"></h2>
+  <p data-ih="p1"></p>
+  <textarea id="prompt" readonly></textarea>
+  <button type="button" id="copier" data-i="bCopier"></button><span id="copie" class="small"></span>
+</div>
+
+<div class="card">
+  <span class="step" data-i="step2"></span>
+  <h2 data-i="h2"></h2>
+  <p data-ih="p2"></p>
+  <textarea id="reponse" placeholder='{ "matiere": "…", "titre": "…", … }'></textarea>
+  <label for="astuceMine" style="display:block;margin-top:12px;font-weight:700" data-ih="lTip"></label>
+  <p style="margin:4px 0 6px;font-size:14px" data-i="tipNote"></p>
+  <textarea id="astuceMine" style="min-height:64px" data-ip="phTip"></textarea>
+  <button type="button" id="creer" data-i="bCreer"></button>
+  <div id="msg"></div>
+</div>
+
+<div class="card" id="sortie" style="display:none">
+  <span class="step" data-i="step3"></span>
+  <h2 data-i="h3"></h2>
+  <button type="button" id="dl" data-i="bDl"></button>
+  <button type="button" class="sec" id="onglet" data-i="bOnglet"></button>
+  <p class="small" data-i="n3"></p>
+  <iframe id="apercu" sandbox="allow-scripts" title="Quiz"></iframe>
+</div>
+
+</div>
+<script>
+// ---------- Fabrique du quiz : texte de l'IA + CONFIG  ->  { html, filename } ----------
+function buildQuiz(raw, CONFIG, over) {
+  // Nettoyage du texte de l'IA : plus d'astérisques Markdown, ni de drapeaux (Windows les affiche en lettres)
+  const clean = s => String(s == null ? '' : s).replace(/\*\*|__|`/g, '').replace(/(^|\s)\*(\S[^*]*?)\*(?=\s|[.,;:!?]|$)/g, '$1$2').replace(/\s+/g, ' ').trim();
+
+  // ---------- Langue : fr / en / es ----------
+  const UI = {
+    fr: { html: 'fr', vlang: 'fr-FR', welcome: 'On y va !', tip: 'Astuce', tipOf: n => 'Astuce de ' + n,
+      q1: 'Question ', q2: ' sur ', next: 'Suivant ➜', last: 'Voir mon score 🏆',
+      bravos: ['Bravo !', 'Super !', 'Bien joué !', 'Tu as trouvé !'], ok: 'Bravo ! 🎉', ko: 'Presque… 💪',
+      koSay: 'Pas grave, on apprend ! Regarde la bonne réponse.', again: 'Recommencer', oops: 'Oups, un petit souci ! ',
+      restartSay: 'On recommence !', listen: 'Écouter', voice: '🔊 Voix : ', voiceTest: 'Bonjour, je suis la voix du quiz.',
+      edge: '💡 Pour une voix plus naturelle, ouvre ce quiz dans Microsoft Edge.',
+      top: n => 'Bravo ! ' + (n ? n + ', tu' : 'Tu') + ' as tout compris !', mid: n => 'Bien joué ! ' + (n ? n + ', tu' : 'Tu') + ' progresses.',
+      low: 'Courage ! On relit la leçon et on réessaie.', review: 'Révision', myQuiz: 'Mon quiz',
+      err: { empty: "Rien à lire : colle d'abord la réponse de l'IA.", color: 'Couleur invalide dans CONFIG : ',
+        nojson: "Pas de JSON dans la réponse de l'IA :\n", badjson: 'JSON invalide : ',
+        answer: n => 'Question ' + n + " : 'reponse' doit être identique à l'un des 'choix'.", none: "Aucune question reçue de l'IA." } },
+    en: { html: 'en', vlang: 'en-US', welcome: "Let's go!", tip: 'Tip', tipOf: n => 'Tip from ' + n,
+      q1: 'Question ', q2: ' of ', next: 'Next ➜', last: 'See my score 🏆',
+      bravos: ['Great!', 'Super!', 'Well done!', 'You found it!'], ok: 'Great job! 🎉', ko: 'Almost… 💪',
+      koSay: "No worries, we're learning! Look at the right answer.", again: 'Try again', oops: 'Oops, something went wrong! ',
+      restartSay: "Let's start again!", listen: 'Listen', voice: '🔊 Voice: ', voiceTest: "Hello, I'm the quiz voice.",
+      edge: '💡 For a more natural voice, open this quiz in Microsoft Edge.',
+      top: n => 'Well done! ' + (n ? n + ', you' : 'You') + ' got it all!', mid: n => 'Nice job! ' + (n ? n + ', you' : 'You') + (n ? "'re" : " are") + ' improving.',
+      low: "Keep going! Let's read the lesson again and retry.", review: 'Review', myQuiz: 'My quiz',
+      err: { empty: 'Nothing to read: paste the AI reply first.', color: 'Invalid color in CONFIG: ',
+        nojson: 'No JSON found in the AI reply:\n', badjson: 'Invalid JSON: ',
+        answer: n => 'Question ' + n + ": 'reponse' must be identical to one of the 'choix'.", none: 'No question received from the AI.' } },
+    es: { html: 'es', vlang: 'es-ES', welcome: '¡Vamos!', tip: 'Consejo', tipOf: n => 'Consejo de ' + n,
+      q1: 'Pregunta ', q2: ' de ', next: 'Siguiente ➜', last: 'Ver mi resultado 🏆',
+      bravos: ['¡Muy bien!', '¡Genial!', '¡Bien hecho!', '¡Lo encontraste!'], ok: '¡Muy bien! 🎉', ko: 'Casi… 💪',
+      koSay: '¡No pasa nada, estamos aprendiendo! Mira la respuesta correcta.', again: 'Repetir', oops: '¡Ups, algo salió mal! ',
+      restartSay: '¡Empezamos de nuevo!', listen: 'Escuchar', voice: '🔊 Voz: ', voiceTest: 'Hola, soy la voz del quiz.',
+      edge: '💡 Para una voz más natural, abre este quiz en Microsoft Edge.',
+      top: n => '¡Muy bien! ' + (n ? n + ', ¡lo' : '¡Lo') + ' entendiste todo!', mid: n => '¡Buen trabajo! ' + (n ? n + ', vas' : 'Vas') + ' mejorando.',
+      low: '¡Ánimo! Leemos la lección otra vez y lo intentamos de nuevo.', review: 'Repaso', myQuiz: 'Mi quiz',
+      err: { empty: 'No hay nada que leer: pega primero la respuesta de la IA.', color: 'Color inválido en CONFIG: ',
+        nojson: 'No hay JSON en la respuesta de la IA:\n', badjson: 'JSON inválido: ',
+        answer: n => 'Pregunta ' + n + ": 'reponse' debe ser idéntica a una de las 'choix'.", none: 'No se recibió ninguna pregunta de la IA.' } }
+  };
+  const LANG = UI[CONFIG.lang] ? CONFIG.lang : 'fr';
+  const L = UI[LANG];
+  const emoFor = m => {
+    m = String(m || '');
+    if (/hist/i.test(m)) return '📜';
+    if (/g[ée]o/i.test(m)) return '🗺️';
+    if (/sci|cien/i.test(m)) return '🔬';
+    if (/math|mate|calc/i.test(m)) return '🔢';
+    if (/fran|lang|leng|read|lect/i.test(m)) return '📖';
+    return '🌸';
+  };
+  const emo = (e, m) => {
+    const s = String(e || '').trim();
+    if (!s || /[\u{1F1E6}-\u{1F1FF}]/u.test(s) || s.length > 8 || /[A-Za-z0-9]/.test(s)) return emoFor(m);
+    return s;
+  };
+
+  raw = String(raw || '').trim();
+  if (!raw) throw new Error(L.err.empty);
+  for (const c of Object.values(CONFIG.couleurs)) {
+    if (!/^#[0-9a-fA-F]{3,8}$/.test(c)) throw new Error(L.err.color + c);
+  }
+  // ---------- 2) Extraire le JSON (même s'il est entouré de ```json) ----------
+  const a = raw.indexOf('{');
+  const b = raw.lastIndexOf('}');
+  if (a === -1 || b === -1) throw new Error(L.err.nojson + raw.slice(0, 300));
+  let d;
+  try {
+    d = JSON.parse(raw.slice(a, b + 1));
+  } catch (e) {
+    throw new Error(L.err.badjson + e.message + '\n' + raw.slice(0, 300));
+  }
+
+  // Astuce écrite par l'adulte : elle remplace celle de l'IA (facultatif)
+  if (over && typeof over.astuce === 'string' && over.astuce.trim()) d.astuce = over.astuce;
+
+  // ---------- 3) Vérifier + mélanger les choix ----------
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const k = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[k]] = [arr[k], arr[i]];
+    }
+    return arr;
+  }
+  const questions = (d.questions || []).map((q, n) => {
+    const choix = (q.choix || []).map(clean);
+    const rep = clean(q.reponse).toLowerCase();
+    const bonne = choix.findIndex(c => c.trim().toLowerCase() === rep);
+    if (choix.length < 2 || bonne === -1) {
+      throw new Error(L.err.answer(n + 1));
+    }
+    const tagged = choix.map((c, i) => ({ c, ok: i === bonne }));
+    shuffle(tagged);
+    return {
+      emoji: emo(q.emoji, d.matiere),
+      question: clean(q.question),
+      choix: tagged.map(t => t.c),
+      bonne: tagged.findIndex(t => t.ok),
+      explication: clean(q.explication)
+    };
+  });
+  if (!questions.length) throw new Error(L.err.none);
+
+  const data = {
+    matiere: clean(d.matiere) || L.review,
+    titre: clean(d.titre) || L.myQuiz,
+    resume: clean(d.resume),
+    astuce: clean(d.astuce),
+    cfg: {
+      prenom: CONFIG.prenom || '',
+      accueil: CONFIG.accueil || L.welcome,
+      vitesse: CONFIG.voix.vitesse,
+      hauteur: CONFIG.voix.hauteur
+    },
+    lang: LANG,
+    vlang: L.vlang,
+    t: {
+      tip: CONFIG.guideNom ? L.tipOf(CONFIG.guideNom) : L.tip,
+      q1: L.q1, q2: L.q2, next: L.next, last: L.last,
+      bravos: (CONFIG.bravos && CONFIG.bravos.length) ? CONFIG.bravos : L.bravos,
+      ok: L.ok, ko: L.ko, koSay: L.koSay, again: L.again, oops: L.oops, restartSay: L.restartSay,
+      listen: L.listen, voice: L.voice, voiceTest: L.voiceTest, edge: L.edge,
+      top: (CONFIG.fin && CONFIG.fin.top) || L.top(CONFIG.prenom || ''),
+      mid: (CONFIG.fin && CONFIG.fin.mid) || L.mid(CONFIG.prenom || ''),
+      low: (CONFIG.fin && CONFIG.fin.low) || L.low,
+      mascot: CONFIG.mascotteNom || ''
+    },
+    questions
+  };
+
+  // ---------- 4) Template HTML (ne change jamais) ----------
+  const TEMPLATE = String.raw`<!DOCTYPE html>
+  <html lang="__LANG__"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>__TITLE__</title>
+  <style>
+  :root{--card:__C_CARD__;--line:__C_LINE__;--ink:__C_INK__;--title:__C_TITLE__}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#FFF0F6,#EAF2FF 60%,#E9E4FF);background-attachment:fixed;font-size:18px;line-height:1.5}
+  .wrap{max-width:640px;margin:0 auto;padding:52px 14px 40px;position:relative;z-index:1}
+  .defs{position:absolute;width:0;height:0;overflow:hidden}
+  .card{position:relative;background:#fff;border:3px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(176,74,120,.10)}
+  .hero{display:flex;gap:16px;align-items:center;background:var(--card)}
+  .shana{flex:0 0 auto;width:104px;height:104px;border-radius:50%;overflow:hidden;border:4px solid var(--line);background:#FFF0F6}
+  .shana img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.25)}
+  .tag{display:inline-block;background:#FFD9E8;color:#B04A78;font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px}
+  h1{margin:6px 0 4px;color:var(--title);font-size:26px;line-height:1.2}
+  .bubble{position:relative;background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 12px;margin-top:8px;font-weight:700;color:var(--title);font-size:16px}
+  .bubble:before{content:"";position:absolute;left:-14px;top:12px;border:7px solid transparent;border-right-color:var(--line)}
+  .resume{border-left:8px solid #F5A3C7;background:var(--card)}
+  .astuce{background:#FFF6D6;border-color:#FFE09A;color:#5E4006}
+  .astuce b{display:block;margin-bottom:4px}
+  .spk{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:3px solid var(--line);background:#fff;font-size:20px;cursor:pointer;padding:0;margin-left:8px;vertical-align:middle;color:var(--ink)}
+  .spk:hover,.spk:focus-visible{border-color:#F5A3C7;outline:none}
+  .qhead{display:flex;align-items:flex-start;gap:8px}
+  .qhead h2{flex:1}
+  .voixbox{text-align:center;font-size:15px;margin-top:10px}
+  .voixbox select{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:3px 6px;max-width:70%}
+  .prog{font-size:15px;font-weight:700;color:#8a6a8c;letter-spacing:1px}
+  .qemoji{font-size:56px;text-align:center;margin:6px 0 0}
+  h2.q{font-size:22px;color:var(--title);margin:6px 0 10px;line-height:1.3}
+  .choice{display:block;width:100%;text-align:left;font:inherit;font-weight:700;font-size:19px;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;cursor:pointer;transition:transform .1s}
+  .choice:hover:not([disabled]),.choice:focus-visible{transform:scale(1.015);border-color:#F5A3C7;outline:none}
+  .choice[disabled]{opacity:1;cursor:default}
+  .choice.ok{background:#D8F3E6;border-color:#1A7A52;color:#1A5A3E}
+  .choice.ko{background:#FFD0E0;border-color:#D0457A;color:#8E2A55}
+  .fb{margin-top:12px;padding:12px 14px;border-radius:16px;background:#EAF2FF;border:3px solid #CFE4FF;color:#22426E}
+  .fb b{display:block;font-size:20px;margin-bottom:2px}
+  .next,.again{display:block;margin:16px auto 2px;font:inherit;font-weight:700;font-size:19px;color:#fff;background:#E0719F;border:0;border-radius:999px;padding:12px 28px;cursor:pointer;box-shadow:0 4px 0 #B04A78}
+  .next:active,.again:active{transform:translateY(3px);box-shadow:0 1px 0 #B04A78}
+  .end{text-align:center}
+  .end .shana{width:150px;height:150px;margin:0 auto 8px}
+  .score{font-size:44px;font-weight:700;color:var(--title)}
+  .bigstars{font-size:32px;margin:4px 0}
+  .petal{position:fixed;top:-50px;width:30px;height:30px;opacity:.8;z-index:0;pointer-events:none;animation:fall linear infinite}
+  .petal svg{width:100%;height:100%;display:block}
+  .deco{position:absolute;pointer-events:none;display:block}
+  .d-rainbow{left:-6px;top:-36px;width:100px;height:67px}
+  .d-sun{right:-4px;top:-34px;width:68px;height:68px;animation:bob 4s ease-in-out infinite}
+  .d-flower{right:12px;bottom:-16px;width:44px;height:44px}
+  .d-flower2{right:-8px;top:-18px;width:40px;height:40px;transform:rotate(15deg)}
+  .d-spark{left:10px;bottom:-12px;width:30px;height:30px}
+  .deco-row{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:6px 0 0}
+  .deco-row .deco{position:static;width:58px;height:58px;animation:none}
+  .deco-row .d-rainbow{width:96px;height:64px}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .pop{position:absolute;font-size:22px;pointer-events:none;animation:pop .9s ease-out forwards}
+  @keyframes pop{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),-70px) scale(1.3)}}
+  @media (prefers-reduced-motion:reduce){.petal,.pop{animation:none;display:none}.deco{animation:none}}
+  @media (max-width:420px){.shana{width:84px;height:84px}h1{font-size:22px}}
+  </style></head>
+  <body>
+  <svg class="defs" aria-hidden="true"><defs>
+  <symbol id="sun" viewBox="0 0 64 64">
+  <g stroke="#F5C75B" stroke-width="3.5" stroke-linecap="round">
+  <line x1="51" y1="32" x2="58" y2="32"/><line x1="45.4" y1="45.4" x2="50.4" y2="50.4"/><line x1="32" y1="51" x2="32" y2="58"/><line x1="18.6" y1="45.4" x2="13.6" y2="50.4"/>
+  <line x1="13" y1="32" x2="6" y2="32"/><line x1="18.6" y1="18.6" x2="13.6" y2="13.6"/><line x1="32" y1="13" x2="32" y2="6"/><line x1="45.4" y1="18.6" x2="50.4" y2="13.6"/></g>
+  <circle cx="32" cy="32" r="14" fill="#FFE48A" stroke="#E9B84E" stroke-width="2"/>
+  <ellipse cx="27" cy="30" rx="1.8" ry="2.3" fill="#5A3B5C"/><ellipse cx="37" cy="30" rx="1.8" ry="2.3" fill="#5A3B5C"/>
+  <circle cx="23.5" cy="35.5" r="3" fill="#FFB0C6" opacity=".85"/><circle cx="40.5" cy="35.5" r="3" fill="#FFB0C6" opacity=".85"/>
+  <path d="M28.5 35 Q32 39 35.5 35" fill="none" stroke="#5A3B5C" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="rainbow" viewBox="0 0 96 64">
+  <g fill="none" stroke-width="6"><path d="M10 52 A38 38 0 0 1 86 52" stroke="#FF9EBB"/><path d="M16 52 A32 32 0 0 1 80 52" stroke="#FFC999"/><path d="M22 52 A26 26 0 0 1 74 52" stroke="#FFE8A0"/><path d="M28 52 A20 20 0 0 1 68 52" stroke="#BDEBC8"/><path d="M34 52 A14 14 0 0 1 62 52" stroke="#A9D8F5"/></g>
+  <g stroke="#C9B6D9" stroke-width="2" fill="#fff"><circle cx="12" cy="54" r="8"/><circle cx="23" cy="51" r="10"/><circle cx="32" cy="55" r="7"/><circle cx="84" cy="54" r="8"/><circle cx="73" cy="51" r="10"/><circle cx="64" cy="55" r="7"/></g>
+  <g fill="#fff"><circle cx="12" cy="54" r="8"/><circle cx="23" cy="51" r="10"/><circle cx="32" cy="55" r="7"/><circle cx="84" cy="54" r="8"/><circle cx="73" cy="51" r="10"/><circle cx="64" cy="55" r="7"/></g>
+  </symbol>
+  <symbol id="flower" viewBox="0 0 64 64">
+  <g fill="currentColor" stroke="#C98FA8" stroke-width="1.6"><circle cx="47" cy="32" r="9"/><circle cx="39.5" cy="45" r="9"/><circle cx="24.5" cy="45" r="9"/><circle cx="17" cy="32" r="9"/><circle cx="24.5" cy="19" r="9"/><circle cx="39.5" cy="19" r="9"/></g>
+  <circle cx="32" cy="32" r="11" fill="#FFE48A" stroke="#E9B84E" stroke-width="1.6"/>
+  <ellipse cx="28.5" cy="30.5" rx="1.4" ry="1.9" fill="#5A3B5C"/><ellipse cx="35.5" cy="30.5" rx="1.4" ry="1.9" fill="#5A3B5C"/>
+  <circle cx="25.5" cy="35" r="2.4" fill="#FFB0C6" opacity=".85"/><circle cx="38.5" cy="35" r="2.4" fill="#FFB0C6" opacity=".85"/>
+  <path d="M29.5 34 Q32 37 34.5 34" fill="none" stroke="#5A3B5C" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sparkle" viewBox="0 0 64 64"><path d="M32 6 Q34 30 58 32 Q34 34 32 58 Q30 34 6 32 Q30 30 32 6z" fill="#FFE48A" stroke="#F5C75B" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs></svg>
+  <div id="petals"></div>
+  <div class="wrap">
+    <header class="card hero"><svg class="deco d-rainbow"><use href="#rainbow"/></svg><svg class="deco d-sun"><use href="#sun"/></svg>
+      <div class="shana"><img src="__SHANA__" alt="__MASCOTTE__"></div>
+      <div><span class="tag" id="tag"></span><h1 id="title"></h1><div class="bubble" id="bubble"></div></div>
+    </header>
+    <div class="card resume" id="resume"><svg class="deco d-flower" style="color:#FFB6D0"><use href="#flower"/></svg></div>
+    <div class="card astuce" id="astuce"><svg class="deco d-spark"><use href="#sparkle"/></svg><svg class="deco d-flower2" style="color:#CDB8FF"><use href="#flower"/></svg></div>
+    <div id="quiz"></div>
+    <div class="deco-row" id="foot"></div>
+    <div class="voixbox" id="voixbox"></div>
+  </div>
+  <script>
+  var D = __DATA__;
+  var st = {i:0, score:0, locked:false};
+  var GOOD = D.t.bravos;
+  var TTS=('speechSynthesis' in window)&&(typeof SpeechSynthesisUtterance!=='undefined');
+  function frVoices(){var re=new RegExp('^'+D.lang,'i');return speechSynthesis.getVoices().filter(function(v){return re.test(v.lang);});}
+  function vscore(v){var n=v.name.toLowerCase(),s=0;if(/natural|neural|online/.test(n))s+=100;if(/eloise|aria|jenny|sonia|elvira|dalia|camila/.test(n))s+=20;if(v.lang===D.vlang)s+=5;return s;}
+  function pickVoice(){
+    var vs=frVoices();if(!vs.length){return null;}
+    var saved='';try{saved=localStorage.getItem('quizVoix')||'';}catch(e){}
+    for(var k=0;k<vs.length;k++){if(vs[k].name===saved){return vs[k];}}
+    vs.sort(function(a,b){return vscore(b)-vscore(a);});
+    return vs[0];
+  }
+  function speak(t){
+    if(!TTS){return;}
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);
+    var v=pickVoice();
+    if(v){u.voice=v;u.lang=v.lang;}else{u.lang=D.vlang;}
+    u.rate=D.cfg.vitesse;u.pitch=D.cfg.hauteur;
+    speechSynthesis.speak(u);
+  }
+  function spkBtn(t){
+    if(!TTS){return document.createTextNode('');}
+    var b=el('button','spk','🔊');b.type='button';b.title=D.t.listen;b.setAttribute('aria-label',D.t.listen);
+    b.onclick=function(e){e.stopPropagation();speak(t);};
+    return b;
+  }
+  function buildVoices(){
+    var box=document.getElementById('voixbox');
+    if(!TTS||!box){return;}
+    var vs=frVoices();box.innerHTML='';
+    if(!vs.length){return;}
+    var cur=pickVoice();
+  var nat=vs.some(function(v){return /natural|neural|online/i.test(v.name);});
+    box.appendChild(el('span',null,D.t.voice));
+    var sel=document.createElement('select');
+    vs.sort(function(a,b){return vscore(b)-vscore(a);}).forEach(function(v){
+      var o=document.createElement('option');o.value=v.name;o.textContent=v.name;
+      if(cur&&cur.name===v.name){o.selected=true;}
+      sel.appendChild(o);
+    });
+    sel.onchange=function(){try{localStorage.setItem('quizVoix',sel.value);}catch(e){}speak(D.t.voiceTest);};
+    box.appendChild(sel);
+  if(!nat&&navigator.userAgent.indexOf('Edg/')===-1){var h=el('div',null,D.t.edge);h.style.marginTop='6px';box.appendChild(h);}
+  }
+  if(TTS){speechSynthesis.onvoiceschanged=buildVoices;}
+  function deco(cls,id,color){return '<svg class="deco '+cls+'"'+(color?' style="color:'+color+'"':'')+'><use href="#'+id+'"/></svg>';}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+  function say(t){document.getElementById('bubble').textContent=t;}
+  function stars(){var s='';for(var k=0;k<D.questions.length;k++){s+=(k<st.i?'⭐':'☆');}return s;}
+  function burst(host){
+    var f=['✨','⭐','💖','🌸'];
+    for(var k=0;k<8;k++){
+      var p=el('span','pop',f[k%f.length]);
+      p.style.left=(20+Math.random()*60)+'%';p.style.top='40%';
+      p.style.setProperty('--dx',(Math.random()*80-40)+'px');
+      host.appendChild(p);
+      (function(x){setTimeout(function(){x.remove();},1000);})(p);
+    }
+  }
+  function init(){
+    document.getElementById('tag').textContent='✨ '+D.matiere;
+    document.getElementById('title').textContent=D.titre;
+    say(D.cfg.accueil);
+    buildVoices();setTimeout(buildVoices,800);
+    var r=document.getElementById('resume');
+    if(D.resume){r.insertBefore(document.createTextNode(D.resume),r.firstChild);r.appendChild(spkBtn(D.resume));}else{r.style.display='none';}
+    var a=document.getElementById('astuce');
+    if(D.astuce){a.appendChild(el('b',null,'💡 '+D.t.tip));a.appendChild(el('span',null,D.astuce));a.appendChild(spkBtn(D.astuce));}else{a.style.display='none';}
+    document.getElementById('foot').innerHTML=deco('','flower','#FFB6D0')+deco('','sun')+deco('d-rainbow','rainbow')+deco('','sun')+deco('','flower','#CDB8FF');
+    var pe=document.getElementById('petals');
+    var kinds=[['flower','#FFB6D0'],['sparkle',''],['flower','#CDB8FF'],['flower','#FFD59A'],['sparkle',''],['flower','#B8E3F5']];
+    for(var k=0;k<9;k++){
+      var kd=kinds[k%kinds.length];
+      var s=el('span','petal');
+      s.innerHTML='<svg'+(kd[1]?' style="color:'+kd[1]+'"':'')+'><use href="#'+kd[0]+'"/></svg>';
+      s.style.left=(k*11+Math.random()*6)+'%';
+      s.style.animationDuration=(12+Math.random()*10)+'s';
+      s.style.animationDelay=(-Math.random()*12)+'s';
+      pe.appendChild(s);
+    }
+    render();
+  }
+  function render(){
+    var box=document.getElementById('quiz');box.innerHTML='';st.locked=false;
+    try{
+      if(st.i>=D.questions.length){finish(box);return;}
+      var q=D.questions[st.i];
+      var card=el('div','card');
+      card.insertAdjacentHTML('beforeend',deco('d-flower2','flower','#FFB6D0'));
+      card.appendChild(el('div','prog',D.t.q1+(st.i+1)+D.t.q2+D.questions.length+'  '+stars()));
+      card.appendChild(el('div','qemoji',q.emoji));
+      var head=el('div','qhead');head.appendChild(el('h2','q',q.question));
+      head.appendChild(spkBtn(q.question+'. '+q.choix.join('. ')));
+      card.appendChild(head);
+      var fb=el('div','fb');fb.style.display='none';
+      var next=el('button','next',st.i+1<D.questions.length?D.t.next:D.t.last);
+      next.type='button';next.style.display='none';
+      next.onclick=function(){st.i++;render();window.scrollTo(0,0);};
+      var btns=[];
+      q.choix.forEach(function(c,k){
+        var b=el('button','choice');b.type='button';b.textContent=c;
+        b.onclick=function(){answer(k,q,btns,fb,next,card);};
+        btns.push(b);card.appendChild(b);
+      });
+      card.appendChild(fb);card.appendChild(next);
+      box.appendChild(card);
+    }catch(e){
+      var c2=el('div','card',D.t.oops);
+      var rb=el('button','again',D.t.again);rb.type='button';rb.onclick=restart;
+      c2.appendChild(rb);box.appendChild(c2);
+    }
+  }
+  function answer(k,q,btns,fb,next,card){
+    if(st.locked){return;}
+    st.locked=true;
+    var good=(k===q.bonne);
+    btns.forEach(function(b,n){
+      b.disabled=true;
+      if(n===q.bonne){b.classList.add('ok');b.textContent='✓ '+b.textContent;}
+      else if(n===k){b.classList.add('ko');b.textContent='✗ '+b.textContent;}
+    });
+    fb.innerHTML='';
+    if(good){
+      st.score++;
+      fb.appendChild(el('b',null,D.t.ok));
+      say(GOOD[Math.floor(Math.random()*GOOD.length)]);
+      burst(card);
+    }else{
+      fb.appendChild(el('b',null,D.t.ko));
+      say(D.t.koSay);
+    }
+    if(q.explication){fb.appendChild(el('span',null,q.explication));fb.appendChild(spkBtn(q.explication));}
+    fb.style.display='block';next.style.display='block';
+  }
+  function finish(box){
+    var n=D.questions.length,s=st.score,card=el('div','card end');
+    var sh=el('div','shana');var im=document.createElement('img');im.src=document.querySelector('.shana img').src;im.alt=D.t.mascot;sh.appendChild(im);
+    var top=el('div','deco-row');top.innerHTML=deco('','flower','#FFB6D0')+deco('d-rainbow','rainbow')+deco('','sun')+deco('','flower','#CDB8FF');
+    card.appendChild(top);card.appendChild(sh);
+    card.appendChild(el('div','score',s+' / '+n));
+    var bs='';for(var k=0;k<n;k++){bs+=(k<s?'⭐':'☆');}
+    card.appendChild(el('div','bigstars',bs));
+    var msg;
+    if(s>=n*0.8){msg=D.t.top;}
+    else if(s>=n*0.5){msg=D.t.mid;}
+    else{msg=D.t.low;}
+    card.appendChild(el('p',null,msg));
+    var rb=el('button','again',D.t.again+' 🔁');rb.type='button';rb.onclick=restart;
+    card.appendChild(rb);box.appendChild(card);
+    say(msg);
+  }
+  function restart(){st.i=0;st.score=0;say(D.t.restartSay);render();window.scrollTo(0,0);}
+  init();
+  __SCRIPT_END__
+  </body></html>`;
+
+  // ---------- 5) Remplir le template ----------
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  const html = TEMPLATE
+    .replace('__SCRIPT_END__', () => '</' + 'script>')
+    .replace('__LANG__', () => L.html)
+    .replace('__TITLE__', () => esc(data.titre))
+    .replace('__SHANA__', () => CONFIG.mascotte)
+    .replace('__MASCOTTE__', () => esc(CONFIG.mascotteNom))
+    .replace('__C_CARD__', () => CONFIG.couleurs.carte)
+    .replace('__C_LINE__', () => CONFIG.couleurs.bordure)
+    .replace('__C_INK__', () => CONFIG.couleurs.texte)
+    .replace('__C_TITLE__', () => CONFIG.couleurs.titre)
+    .replace('__DATA__', () => json);
+
+  const slug = data.titre.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'quiz';
+    return { html: html, filename: 'quiz-' + slug + '.html' };
+}
+
+// ---------- Textes de l'interface et des prompts : fr / en / es ----------
+var UIT = {
+fr: {
+  title: 'Générateur de quiz kawaii',
+  subtitle: "Photo d'une leçon → ton IA → un quiz illustré à lire à voix haute.",
+  privacy: 'Cette page ne collecte aucune donnée : tout reste dans ton navigateur.',
+  sumSettings: '⚙️ Réglages (prénom, langue, mascotte, couleurs, voix)',
+  lName: "Prénom de l'enfant (facultatif)", phName: 'Léa',
+  lLevel: 'Niveau', phLevel: 'CM1', lNbq: 'Nombre de questions', lMnom: 'Nom de la mascotte', lQlang: 'Langue du quiz',
+  lLecture: "L'enfant lit avec difficulté (phrases très courtes, mots simples)",
+  lPerso: '<b>Consigne personnelle pour l\'IA</b> (facultatif, ex. « décor : Japon et chats »)',
+  lMascot: 'Mascotte', bMreset: 'Remettre la mascotte par défaut',
+  mNote: "L'image est réduite à 256 px et reste dans ce navigateur. Évite d'y mettre une vraie photo d'enfant si tu partages ensuite le quiz.",
+  cCard: 'Carte', cLine: 'Bordure', cInk: 'Texte', cTitle: 'Titres', lVit: 'Vitesse de la voix', lHau: 'Hauteur de la voix',
+  vNote: 'Voix : Microsoft Edge propose de belles voix françaises naturelles (par exemple « Eloise »). Dans Chrome et Firefox, elles sont plus robotiques.',
+  sumStudio: "🎨 Studio : créer une mascotte avec une IA d'images (facultatif)",
+  avert: "Ne partagez pas l'image de votre enfant avec une IA.",
+  avertSmall: "Pars d'un animal, d'un objet ou d'un dessin : un camion, un chien, un ballon de foot, un dragon…",
+  lSujet: 'Sujet (description)', phSujet: 'un camion de pompier, un chien, un ballon de foot…', lStyle: 'Style graphique',
+  styles: { kawaii: 'Kawaii pastel (autocollant)', crayon: 'Crayons de couleur', aquarelle: 'Aquarelle douce', pixel: 'Pixel art', album: 'Album illustré pour enfants', chibi: 'Chibi manga', flat: 'Flat design vectoriel', clay: '3D pâte à modeler' },
+  lScoul: 'Couleurs principales (facultatif)', phScoul: 'rouge et blanc', lSfond: 'Fond',
+  fonds: { rose: 'Rose pastel', blanc: 'Blanc', bleu: 'Bleu ciel', menthe: 'Vert menthe' },
+  lSdet: '<b>Détails</b> (facultatif, ex. « casquette, grand sourire »)',
+  lSface: 'Ajouter un visage mignon (utile pour un objet)',
+  lSphoto: "Je joins une photo de référence <b>d'un animal, d'un objet ou d'un dessin</b>",
+  sStep1: "<b>1.</b> Copie ce prompt, puis colle-le dans une IA d'images (par exemple Gemini avec Nano Banana).",
+  sStep2: "<b>2.</b> Télécharge l'image obtenue et importe-la ici :",
+  bScopier: '📋 Copier le prompt image', bSpal: "🎨 Proposer des couleurs d'après la mascotte", bSpalreset: 'Couleurs par défaut',
+  step1: 'Étape 1', h1: 'Copie le prompt',
+  p1: 'Ouvre ton IA (Claude, ChatGPT, Gemini…), joins la <b>photo de la leçon</b> et colle ce texte.',
+  bCopier: '📋 Copier le prompt',
+  step2: 'Étape 2', h2: "Colle la réponse de l'IA",
+  p2: 'Elle ressemble à un bloc de texte qui commence par <code>{</code>. Tu peux tout coller, même avec du texte autour.',
+  lTip: '✏️ Mon astuce <span style="font-weight:400">(facultatif)</span>',
+  tipNote: "L'IA propose, c'est toi qui connais l'enfant. Si tu écris ton astuce ici, elle remplace celle de l'IA dans l'encadré « Astuce ».",
+  phTip: "Ex. : Avant Jésus-Christ, les années se comptent à l'envers, comme un compte à rebours.",
+  bCreer: '✨ Créer le quiz',
+  step3: 'Étape 3', h3: 'Ton quiz est prêt !', bDl: '⬇️ Télécharger le quiz (.html)', bOnglet: '↗ Ouvrir dans un onglet',
+  n3: 'Le fichier téléchargé fonctionne seul : double-clic pour l\'ouvrir (Edge conseillé pour la voix).',
+  copied: ' Copié ✔', created: 'Quiz créé : ', imgErr: 'Impossible de lire cette image.',
+  personWarn: "Pas de personne ni d'enfant : choisis un animal, un objet ou une créature inventée (un camion, un chien, un ballon de foot, un dragon…).",
+  palNone: "Pas assez de couleurs dans cette image pour proposer une palette.",
+  palOk: function (h) { return "Palette proposée d'après la mascotte (teinte " + h + "°). Tu peux l'ajuster dans Réglages."; },
+  palReset: 'Couleurs par défaut rétablies.', mascotWord: 'la mascotte', level: 'CM1',
+  welcome: function (p) { return p ? p + ', on y va !' : 'On y va !'; }
+},
+en: {
+  title: 'Kawaii quiz maker',
+  subtitle: "Photo of a lesson → your AI → an illustrated quiz that can be read aloud.",
+  privacy: 'This page collects no data: everything stays in your browser.',
+  sumSettings: '⚙️ Settings (name, language, mascot, colors, voice)',
+  lName: "Child's first name (optional)", phName: 'Emma',
+  lLevel: 'Level', phLevel: 'Grade 4', lNbq: 'Number of questions', lMnom: "Mascot's name", lQlang: 'Quiz language',
+  lLecture: 'The child finds reading difficult (very short sentences, simple words)',
+  lPerso: '<b>Personal instruction for the AI</b> (optional, e.g. "setting: Japan and cats")',
+  lMascot: 'Mascot', bMreset: 'Restore the default mascot',
+  mNote: 'The image is shrunk to 256 px and stays in this browser. Avoid using a real photo of a child if you share the quiz afterwards.',
+  cCard: 'Card', cLine: 'Border', cInk: 'Text', cTitle: 'Titles', lVit: 'Voice speed', lHau: 'Voice pitch',
+  vNote: 'Voice: Microsoft Edge offers natural English voices (look for "Natural" or "Online" in the voice list). In Chrome and Firefox they sound more robotic.',
+  sumStudio: '🎨 Studio: create a mascot with an image AI (optional)',
+  avert: "Do not share your child's image with an AI.",
+  avertSmall: 'Start from an animal, an object or a drawing: a truck, a dog, a football, a dragon…',
+  lSujet: 'Subject (description)', phSujet: 'a fire truck, a dog, a football…', lStyle: 'Art style',
+  styles: { kawaii: 'Pastel kawaii (sticker)', crayon: 'Colored pencils', aquarelle: 'Soft watercolor', pixel: 'Pixel art', album: "Illustrated children's book", chibi: 'Chibi manga', flat: 'Vector flat design', clay: '3D clay' },
+  lScoul: 'Main colors (optional)', phScoul: 'red and white', lSfond: 'Background',
+  fonds: { rose: 'Pastel pink', blanc: 'White', bleu: 'Sky blue', menthe: 'Mint green' },
+  lSdet: '<b>Details</b> (optional, e.g. "a cap, a big smile")',
+  lSface: 'Add a cute face (useful for an object)',
+  lSphoto: 'I attach a reference photo <b>of an animal, an object or a drawing</b>',
+  sStep1: '<b>1.</b> Copy this prompt, then paste it into an image AI (for example Gemini with Nano Banana).',
+  sStep2: '<b>2.</b> Download the image you got and import it here:',
+  bScopier: '📋 Copy the image prompt', bSpal: '🎨 Suggest colors from the mascot', bSpalreset: 'Default colors',
+  step1: 'Step 1', h1: 'Copy the prompt',
+  p1: 'Open your AI (Claude, ChatGPT, Gemini…), attach the <b>photo of the lesson</b> and paste this text.',
+  bCopier: '📋 Copy the prompt',
+  step2: 'Step 2', h2: "Paste the AI's reply",
+  p2: 'It looks like a block of text that starts with <code>{</code>. You can paste everything, even with text around it.',
+  lTip: '✏️ My tip <span style="font-weight:400">(optional)</span>',
+  tipNote: 'The AI suggests, but you know the child. If you write your own tip here, it replaces the AI\'s in the "Tip" box.',
+  phTip: 'E.g.: Before Christ, years count backwards, like a countdown.',
+  bCreer: '✨ Create the quiz',
+  step3: 'Step 3', h3: 'Your quiz is ready!', bDl: '⬇️ Download the quiz (.html)', bOnglet: '↗ Open in a new tab',
+  n3: 'The downloaded file works on its own: double-click to open it (Edge recommended for the voice).',
+  copied: ' Copied ✔', created: 'Quiz created: ', imgErr: 'Could not read this image.',
+  personWarn: 'No person or child: choose an animal, an object or an invented creature (a truck, a dog, a football, a dragon…).',
+  palNone: 'Not enough colors in this image to suggest a palette.',
+  palOk: function (h) { return 'Palette suggested from the mascot (hue ' + h + '°). You can adjust it in Settings.'; },
+  palReset: 'Default colors restored.', mascotWord: 'the mascot', level: 'Grade 4',
+  welcome: function (p) { return p ? p + ", let's go!" : "Let's go!"; }
+},
+es: {
+  title: 'Generador de quizzes kawaii',
+  subtitle: 'Foto de una lección → tu IA → un quiz ilustrado que se puede escuchar en voz alta.',
+  privacy: 'Esta página no recoge ningún dato: todo se queda en tu navegador.',
+  sumSettings: '⚙️ Ajustes (nombre, idioma, mascota, colores, voz)',
+  lName: 'Nombre del niño o la niña (opcional)', phName: 'Lucía',
+  lLevel: 'Nivel', phLevel: '4.º de primaria', lNbq: 'Número de preguntas', lMnom: 'Nombre de la mascota', lQlang: 'Idioma del quiz',
+  lLecture: 'Al niño o la niña le cuesta leer (frases muy cortas, palabras sencillas)',
+  lPerso: '<b>Indicación personal para la IA</b> (opcional, p. ej. «ambiente: Japón y gatos»)',
+  lMascot: 'Mascota', bMreset: 'Volver a la mascota por defecto',
+  mNote: 'La imagen se reduce a 256 px y se queda en este navegador. Evita usar una foto real de un niño si luego compartes el quiz.',
+  cCard: 'Tarjeta', cLine: 'Borde', cInk: 'Texto', cTitle: 'Títulos', lVit: 'Velocidad de la voz', lHau: 'Tono de la voz',
+  vNote: 'Voz: Microsoft Edge ofrece voces naturales en español (busca «Natural» u «Online» en la lista). En Chrome y Firefox suenan más robóticas.',
+  sumStudio: '🎨 Estudio: crear una mascota con una IA de imágenes (opcional)',
+  avert: 'No compartas la imagen de tu hijo o hija con una IA.',
+  avertSmall: 'Parte de un animal, un objeto o un dibujo: un camión, un perro, un balón de fútbol, un dragón…',
+  lSujet: 'Tema (descripción)', phSujet: 'un camión de bomberos, un perro, un balón de fútbol…', lStyle: 'Estilo gráfico',
+  styles: { kawaii: 'Kawaii pastel (calcomanía)', crayon: 'Lápices de colores', aquarelle: 'Acuarela suave', pixel: 'Pixel art', album: 'Álbum ilustrado infantil', chibi: 'Chibi manga', flat: 'Diseño plano vectorial', clay: '3D plastilina' },
+  lScoul: 'Colores principales (opcional)', phScoul: 'rojo y blanco', lSfond: 'Fondo',
+  fonds: { rose: 'Rosa pastel', blanc: 'Blanco', bleu: 'Celeste', menthe: 'Verde menta' },
+  lSdet: '<b>Detalles</b> (opcional, p. ej. «gorra, sonrisa grande»)',
+  lSface: 'Añadir una carita simpática (útil para un objeto)',
+  lSphoto: 'Adjunto una foto de referencia <b>de un animal, un objeto o un dibujo</b>',
+  sStep1: '<b>1.</b> Copia este prompt y pégalo en una IA de imágenes (por ejemplo Gemini con Nano Banana).',
+  sStep2: '<b>2.</b> Descarga la imagen obtenida e impórtala aquí:',
+  bScopier: '📋 Copiar el prompt de imagen', bSpal: '🎨 Proponer colores según la mascota', bSpalreset: 'Colores por defecto',
+  step1: 'Paso 1', h1: 'Copia el prompt',
+  p1: 'Abre tu IA (Claude, ChatGPT, Gemini…), adjunta la <b>foto de la lección</b> y pega este texto.',
+  bCopier: '📋 Copiar el prompt',
+  step2: 'Paso 2', h2: 'Pega la respuesta de la IA',
+  p2: 'Parece un bloque de texto que empieza con <code>{</code>. Puedes pegarlo todo, incluso con texto alrededor.',
+  lTip: '✏️ Mi consejo <span style="font-weight:400">(opcional)</span>',
+  tipNote: 'La IA propone, pero tú conoces al niño o a la niña. Si escribes aquí tu consejo, reemplaza el de la IA en el recuadro «Consejo».',
+  phTip: 'Ej.: Antes de Cristo, los años se cuentan al revés, como una cuenta atrás.',
+  bCreer: '✨ Crear el quiz',
+  step3: 'Paso 3', h3: '¡Tu quiz está listo!', bDl: '⬇️ Descargar el quiz (.html)', bOnglet: '↗ Abrir en una pestaña',
+  n3: 'El archivo descargado funciona solo: doble clic para abrirlo (se recomienda Edge para la voz).',
+  copied: ' Copiado ✔', created: 'Quiz creado: ', imgErr: 'No se pudo leer esta imagen.',
+  personWarn: 'Nada de personas ni niños: elige un animal, un objeto o una criatura inventada (un camión, un perro, un balón de fútbol, un dragón…).',
+  palNone: 'No hay suficientes colores en esta imagen para proponer una paleta.',
+  palOk: function (h) { return 'Paleta propuesta según la mascota (tono ' + h + '°). Puedes ajustarla en Ajustes.'; },
+  palReset: 'Colores por defecto restablecidos.', mascotWord: 'la mascota', level: '4.º de primaria',
+  welcome: function (p) { return p ? p + ', ¡vamos!' : '¡Vamos!'; }
+}
+};
+
+// ---------- Prompt de l'IA (rédigé dans la langue du quiz) ----------
+var JSON_TPL = '{\n  "matiere": "...",\n  "titre": "...",\n  "resume": "...",\n  "astuce": "...",\n  "questions": [\n    {\n      "emoji": "🐱",\n      "question": "...",\n      "choix": ["...", "...", "..."],\n      "reponse": "...",\n      "explication": "..."\n    }\n  ]\n}';
+var PROMPTS = {
+fr: function (S, lv, n) {
+  var L = [];
+  L.push("Tu es un(e) enseignant(e) bienveillant(e). Je t'envoie la photo d'une leçon de " + lv + ".");
+  L.push("Crée un quiz pour un enfant de " + lv + (S.lecture ? " qui lit avec difficulté." : "."));
+  L.push(""); L.push("Règles :");
+  L.push("- " + n + " questions, chacune avec 3 choix, une seule bonne réponse.");
+  L.push(S.lecture ? "- Phrases très courtes, mots simples que connaît un enfant de " + lv + "." : "- Phrases courtes, vocabulaire adapté au niveau " + lv + ".");
+  L.push("- Base-toi uniquement sur la leçon de la photo (règle + exemples). N'invente aucun fait, aucune date, aucun nom qui n'est pas dans la leçon.");
+  L.push("- Les 2 mauvais choix doivent être plausibles pour un élève qui a mal retenu (un mot ou un nombre proche de la leçon), jamais absurdes.");
+  L.push("- Les 3 choix ont à peu près la même longueur ; la bonne réponse change de place.");
+  L.push("- Si la leçon a un dessin (carte, frise, schéma), pose au moins une question qui demande de le lire.");
+  L.push('- Mets au moins une question "piège" (erreur fréquente), expliquée gentiment.');
+  L.push('- "explication" : 1 ou 2 phrases courtes, ton encourageant, jamais moqueur.');
+  L.push('- "astuce" : un vrai moyen de retenir le point le plus important de la leçon, par ordre de préférence : (1) une phrase dont les initiales suivent l\'ordre à retenir, (2) une image à imaginer, (3) un truc pour vérifier sa réponse. Exemples tirés d\'AUTRES leçons : « Mon Vieux Tu M\'as Jeté Sur Une Nouvelle Planète » (Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune) ; « Pour savoir si on écrit é ou er, remplace par vendu ou vendre ». Vérifie que l\'astuce est VRAIE (relis-la deux fois : ordre des lettres, ordre des dates). Si tu ne trouves pas de vraie astuce, écris simplement l\'idée à retenir en une phrase courte, qui commence par « Retiens : ». N\'invente jamais une fausse astuce. Si la leçon donne déjà une astuce, reprends-la.');
+  L.push('- "resume" : la leçon en 2 phrases maximum.');
+  L.push('- "emoji" : un vrai emoji (🐱, 🌍, 🔭), jamais un drapeau ni des lettres.');
+  L.push("- Écris du texte simple : pas d'astérisques, pas de gras, pas de Markdown.");
+  L.push('- "matiere" : une seule parmi Français, Maths, Histoire, Géographie, Sciences.');
+  L.push("- Si tu proposes un calcul, vérifie le résultat deux fois avant de l'écrire.");
+  L.push('- "reponse" doit être copiée EXACTEMENT comme l\'un des "choix".');
+  L.push("- Écris toutes les valeurs en français. Garde les clés du JSON exactement comme dans le modèle ci-dessous.");
+  if (S.perso) { L.push("- " + S.perso); }
+  L.push(""); L.push("Réponds UNIQUEMENT avec ce JSON, sans texte avant ni après, sans ```."); L.push(""); L.push(JSON_TPL);
+  return L.join('\n');
+},
+en: function (S, lv, n) {
+  var L = [];
+  L.push("You are a kind teacher. I'm sending you a photo of a lesson for " + lv + ".");
+  L.push("Create a quiz for a child in " + lv + (S.lecture ? " who finds reading difficult." : "."));
+  L.push(""); L.push("Rules:");
+  L.push("- " + n + " questions, each with 3 choices and exactly one correct answer.");
+  L.push(S.lecture ? "- Very short sentences and simple words that a child in " + lv + " knows." : "- Short sentences, vocabulary suited to " + lv + ".");
+  L.push("- Use only the lesson in the photo (rule + examples). Do not invent any fact, date or name that is not in the lesson.");
+  L.push("- The 2 wrong choices must be plausible for a pupil who remembered badly (a word or number close to the lesson), never absurd.");
+  L.push("- The 3 choices have about the same length; the correct answer changes position.");
+  L.push("- If the lesson has a picture (map, timeline, diagram), ask at least one question that requires reading it.");
+  L.push('- Include at least one "trap" question (a common mistake), explained kindly.');
+  L.push('- "explication": 1 or 2 short sentences, encouraging, never mocking.');
+  L.push('- "astuce": a real way to remember the most important point of the lesson, in order of preference: (1) a sentence whose initials follow the order to remember, (2) an image to imagine, (3) a trick to check the answer. Examples from OTHER lessons: "My Very Educated Mother Just Served Us Nachos" (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune); "The principal is your pal" (to spell principal, not principle). Check that the tip is TRUE (read it twice: letter order, date order). If you cannot find a real tip, simply write the idea to remember in one short sentence that starts with "Remember:". Never invent a false tip. If the lesson already gives a tip, reuse it.');
+  L.push('- "resume": the lesson in 2 sentences at most.');
+  L.push('- "emoji": one real emoji (🐱, 🌍, 🔭), never a flag or letters.');
+  L.push("- Write plain text: no asterisks, no bold, no Markdown.");
+  L.push('- "matiere": exactly one of Language, Maths, History, Geography, Science.');
+  L.push("- If you propose a calculation, check the result twice before writing it.");
+  L.push('- "reponse" must be copied EXACTLY like one of the "choix".');
+  L.push("- Write all the values in English. Keep the JSON keys exactly as in the template below (they are French on purpose).");
+  if (S.perso) { L.push("- " + S.perso); }
+  L.push(""); L.push("Reply ONLY with this JSON, with no text before or after, and no ```."); L.push(""); L.push(JSON_TPL);
+  return L.join('\n');
+},
+es: function (S, lv, n) {
+  var L = [];
+  L.push("Eres un docente amable. Te envío la foto de una lección de " + lv + ".");
+  L.push("Crea un quiz para un niño o una niña de " + lv + (S.lecture ? " al que le cuesta leer." : "."));
+  L.push(""); L.push("Reglas:");
+  L.push("- " + n + " preguntas, cada una con 3 opciones y una sola respuesta correcta.");
+  L.push(S.lecture ? "- Frases muy cortas y palabras sencillas que conoce un niño de " + lv + "." : "- Frases cortas, vocabulario adaptado a " + lv + ".");
+  L.push("- Básate solo en la lección de la foto (regla + ejemplos). No inventes ningún dato, fecha ni nombre que no esté en la lección.");
+  L.push("- Las 2 opciones incorrectas deben ser creíbles para un alumno que recordó mal (una palabra o un número cercano a la lección), nunca absurdas.");
+  L.push("- Las 3 opciones tienen más o menos la misma longitud; la respuesta correcta cambia de posición.");
+  L.push("- Si la lección tiene un dibujo (mapa, línea del tiempo, esquema), haz al menos una pregunta que obligue a leerlo.");
+  L.push('- Incluye al menos una pregunta «trampa» (error frecuente), explicada con cariño.');
+  L.push('- "explication": 1 o 2 frases cortas, tono animador, nunca burlón.');
+  L.push('- "astuce": una forma real de recordar lo más importante de la lección, por orden de preferencia: (1) una frase cuyas iniciales sigan el orden que hay que recordar, (2) una imagen que imaginar, (3) un truco para comprobar la respuesta. Ejemplos de OTRAS lecciones: «Mi Vecina Tiene Muchos Juguetes, Solo Usa Nuevos» (Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano, Neptuno); «Antes de P y de B, siempre se escribe M: campo, cambio». Comprueba que el consejo sea VERDADERO (léelo dos veces: orden de las letras, orden de las fechas). Si no encuentras un consejo real, escribe simplemente la idea que hay que recordar en una frase corta que empiece con «Recuerda:». No inventes nunca un consejo falso. Si la lección ya trae un consejo, reutilízalo.');
+  L.push('- "resume": la lección en 2 frases como máximo.');
+  L.push('- "emoji": un emoji real (🐱, 🌍, 🔭), nunca una bandera ni letras.');
+  L.push("- Escribe texto sencillo: sin asteriscos, sin negritas, sin Markdown.");
+  L.push('- "matiere": exactamente una de Lengua, Matemática, Historia, Geografía, Ciencias.');
+  L.push("- Si propones un cálculo, comprueba el resultado dos veces antes de escribirlo.");
+  L.push('- "reponse" debe copiarse EXACTAMENTE igual que una de las "choix".');
+  L.push("- Escribe todos los valores en español. Mantén las claves del JSON exactamente como en el modelo de abajo (están en francés a propósito).");
+  if (S.perso) { L.push("- " + S.perso); }
+  L.push(""); L.push("Responde ÚNICAMENTE con este JSON, sin texto antes ni después y sin ```."); L.push(""); L.push(JSON_TPL);
+  return L.join('\n');
+}
+};
+
+// ---------- Studio : prompt d'image ----------
+var STYLES = {
+fr: { kawaii: "dans un style kawaii pastel : contours fins marron, couleurs douces, joues roses, aspect autocollant", crayon: "dessinée aux crayons de couleur, traits légèrement irréguliers, texture de papier", aquarelle: "à l'aquarelle douce, couleurs claires et transparentes, contours légers", pixel: "en pixel art (environ 64 x 64 pixels, agrandi), palette limitée de couleurs vives", album: "dans le style d'un album illustré pour enfants, formes rondes, gouache, couleurs chaleureuses", chibi: "en style chibi manga : grosse tête, grands yeux brillants, contours nets", flat: "en flat design vectoriel : formes simples, aplats de couleurs, sans dégradés", clay: "en rendu 3D doux façon pâte à modeler, lumière douce, aspect jouet" },
+en: { kawaii: "in a pastel kawaii style: thin brown outlines, soft colors, pink cheeks, sticker look", crayon: "drawn with colored pencils, slightly uneven lines, paper texture", aquarelle: "in soft watercolor, light transparent colors, light outlines", pixel: "as pixel art (about 64 x 64 pixels, enlarged), limited palette of bright colors", album: "in the style of an illustrated children's book, round shapes, gouache, warm colors", chibi: "in chibi manga style: big head, big shiny eyes, clean outlines", flat: "in vector flat design: simple shapes, flat colors, no gradients", clay: "as a soft 3D clay render, soft light, toy look" },
+es: { kawaii: "en estilo kawaii pastel: contornos finos marrones, colores suaves, mejillas rosadas, aspecto de calcomanía", crayon: "dibujada con lápices de colores, trazos algo irregulares, textura de papel", aquarelle: "en acuarela suave, colores claros y transparentes, contornos ligeros", pixel: "en pixel art (unos 64 x 64 píxeles, ampliado), paleta limitada de colores vivos", album: "al estilo de un álbum ilustrado infantil, formas redondas, gouache, colores cálidos", chibi: "en estilo chibi manga: cabeza grande, ojos grandes y brillantes, contornos nítidos", flat: "en diseño plano vectorial: formas simples, colores planos, sin degradados", clay: "en un render 3D suave de plastilina, luz suave, aspecto de juguete" }
+};
+var FONDS = {
+fr: { rose: "rose pastel uni", blanc: "blanc uni", bleu: "bleu ciel pastel uni", menthe: "vert menthe pastel uni" },
+en: { rose: "plain pastel pink", blanc: "plain white", bleu: "plain pastel sky blue", menthe: "plain pastel mint green" },
+es: { rose: "rosa pastel liso", blanc: "blanco liso", bleu: "celeste pastel liso", menthe: "verde menta pastel liso" }
+};
+var STUDIO = {
+fr: function (st, sujet, o) {
+  var L = [];
+  L.push("Crée une mascotte " + st + "."); L.push("Sujet : " + sujet + ".");
+  if (o.photo) { L.push("Je joins une photo de référence (un animal, un objet ou un dessin) : inspire-toi de ses formes et de ses couleurs."); }
+  if (o.coul) { L.push("Couleurs principales : " + o.coul + "."); }
+  if (o.det) { L.push("Détails : " + o.det + "."); }
+  if (o.face) { L.push("La mascotte a un visage mignon : grands yeux, petites joues roses, petit sourire."); }
+  L.push("Elle est entière, de face, bien centrée dans le cadre, avec une silhouette simple et lisible même en petit.");
+  L.push("Image carrée (1:1), fond " + o.fond + ", sans texte, sans logo, sans filigrane, sans décor compliqué.");
+  L.push("Ne représente aucune personne ni aucun enfant.");
+  return L.join('\n');
+},
+en: function (st, sujet, o) {
+  var L = [];
+  L.push("Create a mascot " + st + "."); L.push("Subject: " + sujet + ".");
+  if (o.photo) { L.push("I'm attaching a reference photo (an animal, an object or a drawing): take inspiration from its shapes and colors."); }
+  if (o.coul) { L.push("Main colors: " + o.coul + "."); }
+  if (o.det) { L.push("Details: " + o.det + "."); }
+  if (o.face) { L.push("The mascot has a cute face: big eyes, little pink cheeks, a small smile."); }
+  L.push("It is whole, seen from the front, well centered in the frame, with a simple silhouette that stays readable even when small.");
+  L.push("Square image (1:1), " + o.fond + " background, no text, no logo, no watermark, no complicated scenery.");
+  L.push("Do not depict any person or child.");
+  return L.join('\n');
+},
+es: function (st, sujet, o) {
+  var L = [];
+  L.push("Crea una mascota " + st + "."); L.push("Tema: " + sujet + ".");
+  if (o.photo) { L.push("Adjunto una foto de referencia (un animal, un objeto o un dibujo): inspírate en sus formas y colores."); }
+  if (o.coul) { L.push("Colores principales: " + o.coul + "."); }
+  if (o.det) { L.push("Detalles: " + o.det + "."); }
+  if (o.face) { L.push("La mascota tiene una carita simpática: ojos grandes, mejillas rosadas, una pequeña sonrisa."); }
+  L.push("Aparece entera, de frente, bien centrada en el encuadre, con una silueta sencilla y legible incluso en pequeño.");
+  L.push("Imagen cuadrada (1:1), fondo " + o.fond + ", sin texto, sin logotipo, sin marca de agua, sin decorado complicado.");
+  L.push("No representes ninguna persona ni ningún niño.");
+  return L.join('\n');
+}
+};
+// Mots qui désignent une personne : refusés dans le Studio (fr, en, es)
+var PERSONNE = /(^|[^a-zà-ÿ])(enfant|fille|fillette|fils|gar[cç]on|portrait|selfie|humain|homme|femme|b[eé]b[eé]|[eé]l[eè]ve|child|children|kid|kids|boy|girl|daughter|baby|toddler|person|people|human|man|woman|student|pupil|ni[ñn][oa]s?|hij[oa]s?|chic[oa]s?|beb[eé]|persona|personas|humano|hombre|mujer|retrato|selfi|alumn[oa]s?|estudiante|chiquit[oa])(?![a-zà-ÿ])/i;
+
+
+var DEFAULT_MASCOT='data:image/webp;base64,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';
+var DEFAULTS={lang:'',qlang:'',qsync:true,prenom:'',niveau:'',nbq:'5',mnom:'Shana',lecture:true,perso:'',c1:'#FFF7FB',c2:'#FFC9DC',c3:'#5A3B5C',c4:'#B04A78',vit:'1.05',hau:'1.05',mascotte:''};
+var S={};
+function $(id){return document.getElementById(id);}
+function load(){
+  var raw=null;try{raw=localStorage.getItem('generateurQuiz');}catch(e){}
+  var saved={};try{saved=raw?JSON.parse(raw):{};}catch(e){}
+  for(var k in DEFAULTS){S[k]=(saved[k]!==undefined)?saved[k]:DEFAULTS[k];}
+  if(!UIT[S.lang]){var nl=((navigator.language||'fr')+'').slice(0,2).toLowerCase();S.lang=UIT[nl]?nl:'fr';}
+  if(!UIT[S.qlang]){S.qlang=S.lang;}
+}
+function T(){return UIT[S.lang]||UIT.fr;}
+function save(){try{localStorage.setItem('generateurQuiz',JSON.stringify(S));}catch(e){}}
+function fields(){
+  $('qlang').value=S.qlang;$('prenom').value=S.prenom;$('niveau').value=S.niveau;$('nbq').value=S.nbq;$('mnom').value=S.mnom;
+  $('lecture').checked=!!S.lecture;$('perso').value=S.perso;
+  $('c1').value=S.c1;$('c2').value=S.c2;$('c3').value=S.c3;$('c4').value=S.c4;
+  $('vit').value=S.vit;$('hau').value=S.hau;
+  $('vitv').textContent=S.vit;$('hauv').textContent=S.hau;
+  showMascot();
+}
+function readFields(){
+  S.prenom=$('prenom').value.trim();S.niveau=$('niveau').value.trim();S.nbq=$('nbq').value;S.mnom=$('mnom').value.trim()||T().mascotWord;S.qlang=$('qlang').value;
+  S.lecture=$('lecture').checked;S.perso=$('perso').value.trim();
+  S.c1=$('c1').value;S.c2=$('c2').value;S.c3=$('c3').value;S.c4=$('c4').value;
+  S.vit=$('vit').value;S.hau=$('hau').value;
+  $('vitv').textContent=S.vit;$('hauv').textContent=S.hau;
+  save();majPrompt();
+}
+function mascot(){return S.mascotte||DEFAULT_MASCOT;}
+function showMascot(){$('heroimg').src=mascot();$('mprev').src=mascot();$('mprev2').src=mascot();}
+function makePrompt(){return PROMPTS[S.qlang](S,S.niveau||UIT[S.qlang].level,S.nbq);}
+function majPrompt(){$('prompt').value=makePrompt();}
+function config(){
+  return {
+    prenom:S.prenom,
+    lang:S.qlang,
+    accueil:UIT[S.qlang].welcome(S.prenom),
+    mascotteNom:S.mnom,
+    mascotte:mascot(),
+    voix:{vitesse:parseFloat(S.vit),hauteur:parseFloat(S.hau)},
+    couleurs:{carte:S.c1,bordure:S.c2,texte:S.c3,titre:S.c4}
+  };
+}
+function loadMascot(file){
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var s=256,c=document.createElement('canvas');c.width=c.height=s;
+      var x=c.getContext('2d'),m=Math.min(img.width,img.height);
+      x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);
+      var url=c.toDataURL('image/webp',0.8);
+      if(url.indexOf('data:image/webp')!==0){url=c.toDataURL('image/png');}
+      S.mascotte=url;save();showMascot();
+    };
+    img.onerror=function(){$('msg').innerHTML='';var e=document.createElement('div');e.className='err';e.textContent=T().imgErr;$('msg').appendChild(e);};
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+var LAST=null;
+function creer(){
+  var box=$('msg');box.innerHTML='';
+  try{
+    readFields();
+    LAST=buildQuiz($('reponse').value,config(),{astuce:$('astuceMine').value});
+    var ok=document.createElement('div');ok.className='ok';ok.textContent=T().created+LAST.filename;box.appendChild(ok);
+    $('apercu').srcdoc=LAST.html;
+    $('sortie').style.display='block';
+    $('sortie').scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    var er=document.createElement('div');er.className='err';er.textContent=e.message;box.appendChild(er);
+    $('sortie').style.display='none';
+  }
+}
+function blobUrl(){return URL.createObjectURL(new Blob([LAST.html],{type:'text/html;charset=utf-8'}));}
+$('dl').onclick=function(){
+  if(!LAST){return;}
+  var a=document.createElement('a');a.href=blobUrl();a.download=LAST.filename;
+  document.body.appendChild(a);a.click();a.remove();
+};
+$('onglet').onclick=function(){if(LAST){window.open(blobUrl(),'_blank');}};
+$('creer').onclick=creer;
+$('copier').onclick=function(){
+  var t=$('prompt'),done=function(){$('copie').textContent=T().copied;setTimeout(function(){$('copie').textContent='';},2500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+};
+$('mfile').onchange=function(){if(this.files&&this.files[0]){loadMascot(this.files[0]);}};
+$('mreset').onclick=function(){S.mascotte='';save();showMascot();};
+['prenom','niveau','nbq','mnom','qlang','lecture','perso','c1','c2','c3','c4','vit','hau'].forEach(function(id){
+  $(id).addEventListener('input',readFields);$(id).addEventListener('change',readFields);
+});
+
+function studioPrompt(){
+  var sujet=$('sujet').value.trim(),box=$('sprompt'),w=$('swarn');
+  w.style.display='none';
+  if(!sujet){box.value='';return;}
+  if(PERSONNE.test(sujet)){
+    box.value='';
+    w.textContent=T().personWarn;
+    w.style.display='block';return;
+  }
+  box.value=STUDIO[S.lang](STYLES[S.lang][$('sstyle').value],sujet,{
+    photo:$('sphoto').checked,coul:$('scoul').value.trim(),det:$('sdet').value.trim(),
+    face:$('sface').checked,fond:FONDS[S.lang][$('sfond').value]});
+}
+function hsl2hex(h,s,l){
+  s/=100;l/=100;var a=s*Math.min(l,1-l);
+  function f(n){var k=(n+h/30)%12;var c=l-a*Math.max(-1,Math.min(k-3,Math.min(9-k,1)));return Math.round(255*c).toString(16).padStart(2,'0');}
+  return '#'+f(0)+f(8)+f(4);
+}
+function teinteMascotte(cb){
+  var img=new Image();
+  img.onload=function(){
+    var c=document.createElement('canvas');c.width=c.height=48;
+    var x=c.getContext('2d');x.drawImage(img,0,0,48,48);
+    var d=x.getImageData(0,0,48,48).data,B=[],k,best=null;
+    for(k=0;k<12;k++){B.push({w:0,h:0});}
+    for(var i=0;i<d.length;i+=4){
+      if(d[i+3]<128){continue;}
+      var r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,dl=mx-mn;
+      if(dl<0.12||l<0.15||l>0.92){continue;}
+      var s=dl/(1-Math.abs(2*l-1)),h;
+      if(mx===r){h=((g-b)/dl+6)%6;}else if(mx===g){h=(b-r)/dl+2;}else{h=(r-g)/dl+4;}
+      h*=60;
+      var w=s*(1-Math.abs(2*l-1)),bk=B[Math.floor(h/30)%12];
+      bk.w+=w;bk.h+=w*h;
+    }
+    B.forEach(function(q){if(!best||q.w>best.w){best=q;}});
+    cb((best&&best.w>=1)?Math.round(best.h/best.w):null);
+  };
+  img.src=mascot();
+}
+function appliquerPalette(){
+  teinteMascotte(function(h){
+    if(h===null){$('spalmsg').textContent=T().palNone;return;}
+    S.c1=hsl2hex(h,100,97);S.c2=hsl2hex(h,85,88);S.c3=hsl2hex(h,30,27);S.c4=hsl2hex(h,55,38);
+    save();fields();
+    $('spalmsg').textContent=T().palOk(h);
+  });
+}
+$('spal').onclick=appliquerPalette;
+$('spalreset').onclick=function(){S.c1=DEFAULTS.c1;S.c2=DEFAULTS.c2;S.c3=DEFAULTS.c3;S.c4=DEFAULTS.c4;save();fields();$('spalmsg').textContent=T().palReset;};
+$('mfile2').onchange=function(){if(this.files&&this.files[0]){loadMascot(this.files[0]);}};
+$('scopier').onclick=function(){
+  var t=$('sprompt');if(!t.value){return;}
+  var done=function(){$('scopie').textContent=T().copied;setTimeout(function(){$('scopie').textContent='';},2500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});}
+  else{t.select();document.execCommand('copy');done();}
+};
+['sujet','sstyle','scoul','sfond','sdet','sface','sphoto'].forEach(function(id){
+  $(id).addEventListener('input',studioPrompt);$(id).addEventListener('change',studioPrompt);
+});
+function applyLang(){
+  var t=T();document.documentElement.lang=S.lang;document.title=t.title;
+  document.querySelectorAll('[data-i]').forEach(function(e){var v=t[e.getAttribute('data-i')];if(v!==undefined){e.textContent=v;}});
+  document.querySelectorAll('[data-ih]').forEach(function(e){var v=t[e.getAttribute('data-ih')];if(v!==undefined){e.innerHTML=v;}});
+  document.querySelectorAll('[data-ip]').forEach(function(e){var v=t[e.getAttribute('data-ip')];if(v!==undefined){e.placeholder=v;}});
+  Object.keys(t.styles).forEach(function(k){var o=document.querySelector('#sstyle option[value="'+k+'"]');if(o){o.textContent=t.styles[k];}});
+  Object.keys(t.fonds).forEach(function(k){var o=document.querySelector('#sfond option[value="'+k+'"]');if(o){o.textContent=t.fonds[k];}});
+  $('niveau').placeholder=UIT[S.qlang].phLevel;
+  document.querySelectorAll('.lg').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===S.lang);});
+  majPrompt();studioPrompt();
+}
+document.querySelectorAll('.lg').forEach(function(b){
+  b.onclick=function(){
+    S.lang=b.getAttribute('data-lang');
+    if(S.qsync){S.qlang=S.lang;$('qlang').value=S.qlang;}
+    save();applyLang();
+  };
+});
+$('qlang').addEventListener('change',function(){S.qsync=($('qlang').value===S.lang);save();$('niveau').placeholder=UIT[$('qlang').value].phLevel;});
+load();fields();applyLang();
+</script>
+</body></html>
