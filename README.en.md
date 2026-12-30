@@ -26,9 +26,9 @@ The page, the quiz and the prompt exist in **French, English and Spanish**. The 
 
 The 🔊 button uses your browser's voices. **Microsoft Edge** offers nice natural voices (look for "Natural" or "Online" in the list); in Chrome and Firefox they sound more robotic. The quiz has a menu to choose the voice, and speed and pitch settings are in the page.
 
-## Mascot and Studio
+## Mascot and customization
 
-The default mascot can be replaced by an image of your choice (shrunk to 256 px, it stays in your browser). The **Studio** writes a prompt to create a mascot with an image AI (a truck, a dog, a football…). It rejects words that describe a person or a child, but this filter is not foolproof.
+The default mascot can be replaced by an image of your choice (shrunk to 256 px, it stays in your browser). The **Customize the mascot** section writes a prompt to create a mascot with an image AI (a truck, a dog, a football…). It rejects words that describe a person or a child, but this filter is not foolproof.
 
 > **Do not share your child's image with an AI.** Start from an animal, an object or a drawing.
 

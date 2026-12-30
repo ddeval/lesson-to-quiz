@@ -26,9 +26,9 @@ La página, el quiz y el prompt existen en **francés, inglés y español**. El 
 
 El botón 🔊 usa las voces de tu navegador. **Microsoft Edge** ofrece voces naturales muy buenas (busca «Natural» u «Online» en la lista); en Chrome y Firefox suenan más robóticas. El quiz tiene un menú para elegir la voz, y los ajustes de velocidad y tono están en la página.
 
-## Mascota y Estudio
+## Mascota y personalización
 
-La mascota por defecto se puede reemplazar por una imagen de tu elección (se reduce a 256 px y se queda en tu navegador). El **Estudio** escribe un prompt para crear una mascota con una IA de imágenes (un camión, un perro, un balón de fútbol…). Rechaza las palabras que designan a una persona o a un niño, pero este filtro no es infalible.
+La mascota por defecto se puede reemplazar por una imagen de tu elección (se reduce a 256 px y se queda en tu navegador). La sección **Personalizar la mascota** escribe un prompt para crear una mascota con una IA de imágenes (un camión, un perro, un balón de fútbol…). Rechaza las palabras que designan a una persona o a un niño, pero este filtro no es infalible.
 
 > **No compartas la imagen de tu hijo o hija con una IA.** Parte de un animal, un objeto o un dibujo.
 

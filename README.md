@@ -26,9 +26,9 @@ La page, le quiz et le prompt existent en **français, anglais et espagnol**. Le
 
 Le bouton 🔊 utilise les voix de votre navigateur. **Microsoft Edge** propose de belles voix naturelles (repérez « Natural » ou « Online » dans la liste) ; dans Chrome et Firefox elles sont plus robotiques. Le quiz propose un menu pour choisir la voix, et des réglages de vitesse et de hauteur sont dans la page.
 
-## Mascotte et Studio
+## Mascotte et personnalisation
 
-La mascotte par défaut peut être remplacée par une image de votre choix (réduite à 256 px, elle reste dans votre navigateur). Le **Studio** écrit un prompt pour créer une mascotte avec une IA d'images (un camion, un chien, un ballon de foot…). Il refuse les mots qui désignent une personne ou un enfant, mais ce filtre n'est pas infaillible.
+La mascotte par défaut peut être remplacée par une image de votre choix (réduite à 256 px, elle reste dans votre navigateur). La section **Personnaliser la mascotte** écrit un prompt pour créer une mascotte avec une IA d'images (un camion, un chien, un ballon de foot…). Il refuse les mots qui désignent une personne ou un enfant, mais ce filtre n'est pas infaillible.
 
 > **Ne partagez pas l'image de votre enfant avec une IA.** Partez d'un animal, d'un objet ou d'un dessin.
 
