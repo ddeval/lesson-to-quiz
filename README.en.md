@@ -4,8 +4,7 @@
 
 Take a photo of a lesson, ask the AI of your choice to turn it into a quiz (the prompt is provided), paste its reply: the page builds an **illustrated quiz with a mascot that can be read aloud**. The result is a single HTML file that works offline, with no account and no server.
 
-<!-- Add the GitHub Pages demo link here once the repository is published -->
-**Try it:** open `index.html` in a browser (or the repository's online demo). Three examples are in `examples/`, with the matching test lessons in `lessons/`.
+**Try the online demo: [https://ddeval.github.io/lesson-to-quiz/](https://ddeval.github.io/lesson-to-quiz/)** — or open `index.html` in a browser. Three examples are in `examples/`, with the matching test lessons in `lessons/`.
 
 ## AI is a tool, it does not replace the adult
 

@@ -4,8 +4,7 @@
 
 Photographiez une leçon, demandez à l'IA de votre choix d'en faire un quiz (le prompt est fourni), collez sa réponse : la page fabrique un **quiz illustré, avec une mascotte, qui se lit à voix haute**. Le résultat est un seul fichier HTML, qui fonctionne hors ligne, sans compte et sans serveur.
 
-<!-- Ajouter ici le lien de la démo GitHub Pages une fois le dépôt publié -->
-**Essayer :** ouvrez `index.html` dans un navigateur (ou la démo en ligne du dépôt). Trois exemples sont dans `examples/`, avec les leçons de test correspondantes dans `lessons/`.
+**Essayer la démo en ligne : [https://ddeval.github.io/lesson-to-quiz/](https://ddeval.github.io/lesson-to-quiz/)** — ou ouvrez `index.html` dans un navigateur. Trois exemples sont dans `examples/`, avec les leçons de test correspondantes dans `lessons/`.
 
 ## L'IA est un outil, elle ne remplace pas l'adulte
 

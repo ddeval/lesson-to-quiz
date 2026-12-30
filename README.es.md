@@ -4,8 +4,7 @@
 
 Haz una foto de una lección, pide a la IA que prefieras que la convierta en un quiz (el prompt viene incluido) y pega su respuesta: la página crea un **quiz ilustrado, con una mascota, que se puede escuchar en voz alta**. El resultado es un solo archivo HTML que funciona sin conexión, sin cuenta y sin servidor.
 
-<!-- Añadir aquí el enlace de la demo de GitHub Pages cuando se publique el repositorio -->
-**Probarlo:** abre `index.html` en un navegador (o la demo en línea del repositorio). Hay tres ejemplos en `examples/`, con las lecciones de prueba correspondientes en `lessons/`.
+**Prueba la demo en línea: [https://ddeval.github.io/lesson-to-quiz/](https://ddeval.github.io/lesson-to-quiz/)** — o abre `index.html` en un navegador. Hay tres ejemplos en `examples/`, con las lecciones de prueba correspondientes en `lessons/`.
 
 ## La IA es una herramienta, no reemplaza al adulto
 
